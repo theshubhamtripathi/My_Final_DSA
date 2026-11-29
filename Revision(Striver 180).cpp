@@ -223,3 +223,29 @@ public:
     }
 };
 
+//Using the most optimal solution of dutch national flag 
+class Solution {
+public:
+    void sortColors(vector<int>& nums) {
+        //In this code we can remeber this way as the 4 reigons like the first reigon will take care of the 0s 2nd region will take care of the 1s and the last region will take care of the 2s that is high and like that we will keep on moving ahead and just to make sure we will mostly move mid only...........
+
+        int low = 0;
+        int mid = 0;
+        int high = nums.size() -1;
+
+        for(int i=0;i<nums.size();i++){
+            if(nums[mid] == 0){
+                swap(nums[low],nums[mid]); //making the 0s reigon
+                low++;
+                mid++;
+            }
+            else if(nums[mid] == 1){ //making the 1s reigon
+                mid++;
+            }
+            else{
+                swap(nums[mid],nums[high]);  //making the 2s reigon
+                high -- ;
+            }
+        }
+    }
+};
