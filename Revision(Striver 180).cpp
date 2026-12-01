@@ -249,3 +249,88 @@ public:
         }
     }
 };
+
+
+LC 15
+ class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+
+        //Brute Force approach
+
+
+        set<vector<int>> a;  //we make set beacuse we needed unique and we given data type as vector beause we will put the vector of our unique combination which will make the sum 0
+        for(int i=0;i<nums.size();i++){
+            for(int j=i+1;j<nums.size();j++){
+                for(int k=j+1;k<nums.size();k++){
+                    if(nums[i] + nums[j] + nums[k] == 0){
+                        //This is basiclly for sorting and checking only the unique one goes inside that why we use the set
+                        vector<int> temp = {nums[i],nums[j],nums[k]};
+                        sort(temp.begin(),temp.end());
+                        a.insert(temp);
+                    }
+                }
+            }
+        }
+        vector<vector<int>> a1(a.begin(),a.end());
+        return a1;
+    }
+};
+
+//Optimal hoga iska with 2 pointer and sorting 
+class Solution {
+public:
+    vector<vector<int>> threeSum(vector<int>& nums) {
+        int n = nums.size();
+        vector<vector<int>> ans;
+
+        // STEP 1: Sort the array (turns it into an ordered number line)
+        // This lets us use two pointers AND easily skip adjacent duplicates.
+        sort(nums.begin(), nums.end());
+
+        // STEP 2: Fix the 1st number (i), then find the other two (j, k)
+        // Stop at n - 2 because we need at least 3 elements for a triplet.
+        for (int i = 0; i < n - 2; i++) {
+
+            // EARLY EXIT: Since the array is sorted, if the smallest number is > 0,
+            // no combination with larger numbers can ever sum to 0.
+            if (nums[i] > 0) break;
+
+            // SKIP DUPLICATE 'i': If this 1st number was already processed, skip it
+            // so we don't generate the exact same triplets again.
+            if (i > 0 && nums[i] == nums[i - 1]) continue;
+
+            // STEP 3: Two pointers on the remaining right side [i+1 ... n-1]
+            int j = i + 1;   // Left pointer (smallest remaining)
+            int k = n - 1;   // Right pointer (largest remaining)
+
+            while (j < k) {
+                // MUST calculate sum INSIDE the loop so it updates as j and k move
+                int sum = nums[i] + nums[j] + nums[k];
+
+                if (sum < 0) {
+                    // Sum is too small -> move left pointer right to increase sum
+                    j++;
+                } 
+                else if (sum > 0) {
+                    // Sum is too big -> move right pointer left to decrease sum
+                    k--;
+                } 
+                else {
+                    // Found a valid triplet!
+                    ans.push_back({nums[i], nums[j], nums[k]});
+
+                    // Move both pointers inward to look for new pairs
+                    j++;
+                    k--;
+
+                    // SKIP DUPLICATE 'j' and 'k' (keep j < k so pointers don't cross)
+                    while (j < k && nums[j] == nums[j - 1]) j++;
+                    while (j < k && nums[k] == nums[k + 1]) k--;
+                }
+            }
+        }
+
+        return ans;
+    }
+};
